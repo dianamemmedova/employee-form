@@ -1,0 +1,144 @@
+<div class="wrapper">
+  <div class="card">
+    <h1>İşçi Qeydiyyat Formu</h1>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!-- ŞƏXSİ MƏLUMATLAR -->
+      <section formGroupName="personal">
+        <h2>Şəxsi Məlumatlar</h2>
+
+        <div class="field">
+          <label>Ad</label>
+          <input formControlName="firstName" placeholder="Adınız" />
+          <span class="error">{{ getError(personal.get('firstName'), 'firstName') }}</span>
+        </div>
+
+        <div class="field">
+          <label>Soyad</label>
+          <input formControlName="lastName" placeholder="Soyadınız" />
+          <span class="error">{{ getError(personal.get('lastName'), 'lastName') }}</span>
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input formControlName="email" placeholder="email@example.com" />
+          <span class="error">{{ getError(personal.get('email'), 'email') }}</span>
+        </div>
+
+        <div class="field">
+          <label>Telefon</label>
+          <input formControlName="phone" placeholder="+994XXXXXXXXX" />
+          <span class="error">{{ getError(personal.get('phone'), 'phone') }}</span>
+        </div>
+      </section>
+
+      <!-- TƏHSİL MƏLUMATLARI -->
+      <section formGroupName="education">
+        <h2>Təhsil Məlumatları</h2>
+
+        <div class="field">
+          <label>Universitet</label>
+          <input formControlName="university" placeholder="Universitet adı" />
+          <span class="error">{{ getError(education.get('university'), 'university') }}</span>
+        </div>
+
+        <div class="field">
+          <label>İxtisas</label>
+          <input formControlName="major" placeholder="İxtisasınız" />
+          <span class="error">{{ getError(education.get('major'), 'major') }}</span>
+        </div>
+
+        <div class="field">
+          <label>Məzuniyyət İli</label>
+          <input formControlName="year" type="number" placeholder="2020" />
+          <span class="error">{{ getError(education.get('year'), 'year') }}</span>
+        </div>
+      </section>
+
+      <!-- İŞ TƏCRÜBƏSİ -->
+      <section>
+        <h2>İş Təcrübəsi</h2>
+
+        <div formArrayName="experiences">
+          <div
+            *ngFor="let exp of experiences.controls; let i = index"
+            [formGroupName]="i"
+            class="array-item"
+          >
+            <div class="array-item-header">
+              <span>Təcrübə {{ i + 1 }}</span>
+              <button
+                type="button"
+                class="btn-remove"
+                (click)="removeExperience(i)"
+                [disabled]="experiences.length === 1"
+              >
+                Sil
+              </button>
+            </div>
+
+            <div class="field">
+              <label>Şirkət</label>
+              <input formControlName="company" placeholder="Şirkət adı" />
+              <span class="error">{{ getError(exp.get('company'), 'company') }}</span>
+            </div>
+
+            <div class="field">
+              <label>Vəzifə</label>
+              <input formControlName="position" placeholder="Vəzifəniz" />
+              <span class="error">{{ getError(exp.get('position'), 'position') }}</span>
+            </div>
+
+            <div class="field">
+              <label>İl sayı</label>
+              <input formControlName="years" type="number" placeholder="2" />
+              <span class="error">{{ getError(exp.get('years'), 'years') }}</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-add" (click)="addExperience()">
+          + Təcrübə əlavə et
+        </button>
+      </section>
+
+      <!-- BACARIQLAR -->
+      <section>
+        <h2>Bacarıqlar</h2>
+
+        <div formArrayName="skills">
+          <div
+            *ngFor="let skill of skills.controls; let i = index"
+            [formGroupName]="i"
+            class="skill-item"
+          >
+            <input formControlName="name" placeholder="Bacarıq adı (məs: Angular)" />
+            <button
+              type="button"
+              class="btn-remove"
+              (click)="removeSkill(i)"
+              [disabled]="skills.length === 1"
+            >
+              Sil
+            </button>
+            <span class="error">{{ getError(skill.get('name'), 'name') }}</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-add" (click)="addSkill()">
+          + Bacarıq əlavə et
+        </button>
+      </section>
+
+      <!-- SUBMIT -->
+      <button type="submit" class="btn-submit">
+        Göndər
+      </button>
+
+      <p class="form-status" *ngIf="form.valid">✅ Form hazırdır</p>
+      <p class="form-status invalid" *ngIf="form.invalid && form.touched">❌ Bütün sahələri düzgün doldurun</p>
+
+    </form>
+  </div>
+</div>
