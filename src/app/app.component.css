@@ -5,7 +5,7 @@
 }
 
 body {
-  font-family: 'Segoe UI', sans-serif;
+  font-family: 'Times New Roman', Times, serif;
   background: #f1f5f9;
   min-height: 100vh;
 }
@@ -189,4 +189,10 @@ input.ng-touched.ng-invalid {
 
 .form-status.invalid {
   color: #ef4444;
+}
+
+.form-status.success {
+  color: #22c55e;
+  font-size: 1rem;
+  font-weight: 600;
 }

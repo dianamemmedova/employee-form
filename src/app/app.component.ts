@@ -12,6 +12,7 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, FormArray, Validators, Abs
 export class AppComponent {
 
   form: FormGroup;
+  submitted = false;
 
   constructor(private fb: FormBuilder) {
     this.form = this.fb.group({
@@ -26,7 +27,7 @@ export class AppComponent {
       education: this.fb.group({
         university: ['', Validators.required],
         major:      ['', Validators.required],
-        year:       ['', [Validators.required, Validators.min(1950), Validators.max(2025)]]
+        year:       ['', [Validators.required, Validators.min(2000), Validators.max(2025)]]
       }),
 
       experiences: this.fb.array([this.createExperience()]),
@@ -36,13 +37,11 @@ export class AppComponent {
     });
   }
 
-  // Custom validator — telefon: +994XXXXXXXXX formatı
   phoneValidator(control: AbstractControl): ValidationErrors | null {
     const regex = /^\+994\d{9}$/;
     return regex.test(control.value) ? null : { invalidPhone: true };
   }
 
-  // FormArray üçün yeni experience group yarat
   createExperience(): FormGroup {
     return this.fb.group({
       company:  ['', Validators.required],
@@ -51,14 +50,12 @@ export class AppComponent {
     });
   }
 
-  // FormArray üçün yeni skill control yarat
   createSkill(): FormGroup {
     return this.fb.group({
       name: ['', Validators.required]
     });
   }
 
-  // Getter-lər — template-də rahat istifadə üçün
   get personal(): FormGroup {
     return this.form.get('personal') as FormGroup;
   }
@@ -75,40 +72,36 @@ export class AppComponent {
     return this.form.get('skills') as FormArray;
   }
 
-  // Experience əlavə et
   addExperience(): void {
     this.experiences.push(this.createExperience());
   }
 
-  // Experience sil
   removeExperience(index: number): void {
     if (this.experiences.length > 1) {
       this.experiences.removeAt(index);
     }
   }
 
-  // Skill əlavə et
   addSkill(): void {
     this.skills.push(this.createSkill());
   }
 
-  // Skill sil
   removeSkill(index: number): void {
     if (this.skills.length > 1) {
       this.skills.removeAt(index);
     }
   }
 
-  // Submit
-  onSubmit(): void {
-    if (this.form.valid) {
-      console.log('Form datası:', this.form.value);
-    } else {
-      this.form.markAllAsTouched();
-    }
+   onSubmit(): void {
+  if (this.form.valid) {
+    this.submitted = true;
+    console.log('Form datası:', this.form.value);
+    this.form.reset();
+  } else {
+    this.form.markAllAsTouched();
   }
+}
 
-  // Xəta mesajı helper
   getError(control: AbstractControl | null, field: string): string {
     if (!control || !control.touched) return '';
     if (control.hasError('required')) return 'Bu sahə məcburidir';

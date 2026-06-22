@@ -4,7 +4,6 @@
 
     <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
-      <!-- ŞƏXSİ MƏLUMATLAR -->
       <section formGroupName="personal">
         <h2>Şəxsi Məlumatlar</h2>
 
@@ -33,7 +32,6 @@
         </div>
       </section>
 
-      <!-- TƏHSİL MƏLUMATLARI -->
       <section formGroupName="education">
         <h2>Təhsil Məlumatları</h2>
 
@@ -56,7 +54,6 @@
         </div>
       </section>
 
-      <!-- İŞ TƏCRÜBƏSİ -->
       <section>
         <h2>İş Təcrübəsi</h2>
 
@@ -103,7 +100,6 @@
         </button>
       </section>
 
-      <!-- BACARIQLAR -->
       <section>
         <h2>Bacarıqlar</h2>
 
@@ -131,13 +127,12 @@
         </button>
       </section>
 
-      <!-- SUBMIT -->
       <button type="submit" class="btn-submit">
         Göndər
       </button>
 
-      <p class="form-status" *ngIf="form.valid">✅ Form hazırdır</p>
-      <p class="form-status invalid" *ngIf="form.invalid && form.touched">❌ Bütün sahələri düzgün doldurun</p>
+       <p class="form-status success" *ngIf="submitted">Form uğurla göndərildi!</p>
+       <p class="form-status invalid" *ngIf="form.invalid && form.touched && !submitted"> Bütün sahələri düzgün doldurun</p>
 
     </form>
   </div>
